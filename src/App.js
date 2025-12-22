@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import CharacterName from "./components/CharacterName";
+import ClassSelector from "./components/ClassSelector";
+import StatsEditor from "./components/StatsEditor";
+import CharacterPreview from "./components/CharacterPreview";
+import "./App.css";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      <header>
+        <Header />
       </header>
+
+      <div className="grid">
+        <div className="card">
+          <h3>📝 Informations</h3>
+          <CharacterName />
+          <ClassSelector />
+        </div>
+
+        <div className="card">
+          <h3>📊 Attributs</h3>
+          <StatsEditor />
+        </div>
+
+        <div className="card preview">
+          <h3>👤 Aperçu</h3>
+          <CharacterPreview />
+        </div>
+      </div>
     </div>
   );
 }
-
-export default App;
